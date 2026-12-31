@@ -14,7 +14,7 @@ Thanks for helping make the internet safer! 🙏
 ## Code contributions
 
 ```bash
-git clone https://github.com/ganambalganambal011-debug/linklens.git
+git clone https://github.com/saiprathap-dev/linklens.git
 cd linklens
 node tests/checker.test.js   # must pass before and after your change
 ```

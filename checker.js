@@ -17,10 +17,20 @@
     microsoft:['microsoft.com','live.com','outlook.com'], apple:['apple.com','icloud.com'],
     netflix:['netflix.com'], paypal:['paypal.com'], telegram:['telegram.org','t.me'],
     meesho:['meesho.com'], swiggy:['swiggy.com'], zomato:['zomato.com'], jio:['jio.com'],
-    airtel:['airtel.in'], postoffice:['indiapost.gov.in'], fedex:['fedex.com'], dhl:['dhl.com']
+    airtel:['airtel.in'], postoffice:['indiapost.gov.in'], fedex:['fedex.com'], dhl:['dhl.com'],
+    kotak:['kotak.com'], pnb:['pnbindia.in'], canarabank:['canarabank.com'],
+    bankofbaroda:['bankofbaroda.in'], indianbank:['indianbank.in'],
+    unionbank:['unionbankofindia.co.in'], idfcfirst:['idfcfirstbank.com'],
+    yesbank:['yesbank.in'], indusind:['indusind.com'], cred:['cred.club'],
+    groww:['groww.in'], zerodha:['zerodha.com'], upstox:['upstox.com'],
+    digilocker:['digilocker.gov.in'], epfo:['epfindia.gov.in'], pmkisan:['pmkisan.gov.in'],
+    parivahan:['parivahan.gov.in'], bluedart:['bluedart.com'], delhivery:['delhivery.com'],
+    dream11:['dream11.com']
   };
   var URGENCY = /\b(urgent|immediately|expire[sd]?|last chance|act now|within \d+ (hours?|minutes?)|account (will be )?(blocked|suspended|closed)|verify now|kyc (update|expire)|click now|free (gift|prize|money)|you (have )?won|lottery|reward points? expire)\b/i;
   var SECRET_ASK = /\b(otp|one[- ]time password|cvv|pin number|password|bank (details|account number)|share (the|your) code)\b/i;
+  var REMOTE_ACCESS = /\b(anydesk|teamviewer|quicksupport|screen ?share|remote access|download (the|this|our) app|install (the|this) apk)\b|\.apk\b/i;
+  var ADVANCE_FEE = /\b(registration fee|processing fee|advance (payment|fee)|refundable (deposit|fee)|pay (rs\.?|\u20b9|inr) ?\d+[^.]{0,40}\b(refund|prize|job|loan|delivery|kyc))\b/i;
   var TAMIL_ASK = /(otp|password|pin).{0,20}(sollu|anuppu|share|kodunga|solunga)|(kyc|account).{0,20}(block|close|mudiyum|expire)/i;
 
   function editDistance(a, b) {
@@ -75,6 +85,9 @@
     if (/%[0-9a-f]{2}/i.test(url.pathname) && (url.pathname.match(/%[0-9a-f]{2}/gi) || []).length >= 4)
       add('encoded-path', 10, 'Heavily encoded link path hides where it goes.', 'Encoded பாதை எங்க போகுதுன்னு மறைக்குது.');
 
+    if (/\.apk($|\?)/i.test(url.pathname + url.search))
+      add('apk-download', 30, 'Direct APK download — installing apps from links is a common phone-takeover scam.', 'APK நேரடி டவுன்லோட் — லிங்கில் இருந்து ஆப் நிறுவுவது போன் கைப்பற்றும் ஸ்கேம்.');
+
     Object.keys(BRANDS).forEach(function (brand) {
       var official = BRANDS[brand].some(function (d) { return reg === d || host.endsWith('.' + d); });
       if (official) return;
@@ -104,6 +117,12 @@
     if (SECRET_ASK.test(text) || TAMIL_ASK.test(text)) messageSignals.push({ code:'secret-ask', points:30,
       en:'Message mentions OTP/password/PIN. Never share these with anyone.',
       ta:'OTP/password/PIN பத்தி கேக்குது. இதை யாருக்கும் சொல்லாதீங்க.' });
+    if (REMOTE_ACCESS.test(text)) messageSignals.push({ code:'remote-access', points:30,
+      en:'Asks you to install an app / share your screen (AnyDesk-type). Banks never do this — it gives them control of your phone.',
+      ta:'ஆப் நிறுவ / screen share சொல்லுது (AnyDesk மாதிரி). வங்கி இதை செய்யாது — உங்க போன் அவங்க கட்டுப்பாட்டில் போகும்.' });
+    if (ADVANCE_FEE.test(text)) messageSignals.push({ code:'advance-fee', points:25,
+      en:'Asks for an advance/processing/registration fee first — classic advance-fee scam pattern.',
+      ta:'முதலில் advance/processing/registration fee கேக்குது — advance-fee ஸ்கேம் முறை.' });
     var worst = urls.reduce(function (m, u) { return Math.max(m, u.score); }, 0);
     var score = Math.min(100, worst + messageSignals.reduce(function (s, x) { return s + x.points; }, 0));
     if (!urls.length && !messageSignals.length) score = 0;

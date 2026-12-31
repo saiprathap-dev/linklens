@@ -9,7 +9,7 @@
 in English and Tamil.** Free, open source, works offline in your browser, no signup,
 nothing is uploaded.
 
-> Built by [Sai Prathap](https://github.com/ganambalganambal011-debug), a Class 12
+> Built by [Sai Prathap](https://github.com/saiprathap-dev), a Class 12
 > student from Chennai 🇮🇳, because family members keep receiving fake bank/KYC links.
 > If LinkLens protects someone you know, a ⭐ helps it reach more people.
 
@@ -17,7 +17,7 @@ nothing is uploaded.
 
 ## 🚀 Use it
 
-- **Live demo:** open the GitHub Pages link in the repo's About section.
+- **Live demo:** https://saiprathap-dev.github.io/linklens/
 - **Offline:** download this repo and open `index.html` — one single file,
   no install, no server. Save it on your phone and use it anywhere.
 
@@ -27,7 +27,7 @@ Paste a link **or the whole suspicious message** (WhatsApp/SMS) and tap **Check 
 
 | Signal | Example |
 |---|---|
-| 🏦 Brand impersonation | `paytm-kyc.xyz` is not `paytm.com` (28 brands incl. SBI, HDFC, IRCTC, UIDAI, Amazon, WhatsApp…) |
+| 🏦 Brand impersonation | `paytm-kyc.xyz` is not `paytm.com` (48 brands incl. SBI, HDFC, Kotak, Canara, IRCTC, UIDAI, DigiLocker, Amazon, WhatsApp…) |
 | 👀 Look-alike domains | `amaz0n`, `g00gle`, one-letter misspellings |
 | 🎭 `@` trick | `google.com@evil.top` really goes to `evil.top` |
 | 🔢 IP-address links | `http://192.168.1.5/bank` |
@@ -37,6 +37,8 @@ Paste a link **or the whole suspicious message** (WhatsApp/SMS) and tap **Check 
 | ⚠️ Risky TLDs | `.xyz`, `.top`, `.click`, `.loan`… |
 | 🧩 Structure tricks | excess subdomains, many hyphens, digit-letter mix, odd ports, encoded paths, no HTTPS |
 | 💬 Message pressure | urgency ("account blocked, verify now"), OTP/password requests (English + Tanglish) |
+| 📱 Remote-access / APK scams | "install AnyDesk / this APK, share your screen" |
+| 💸 Advance-fee scams | registration/processing fee first for a prize, job, loan or refund |
 
 You get a **risk score (0–100)**, a clear verdict, every reason in plain
 **English or Tamil (தமிழ்)**, and the safest next step.
@@ -51,7 +53,7 @@ website yourself. Never share OTP, PIN or password with anyone.
 ## 🛠️ For developers
 
 ```bash
-git clone https://github.com/ganambalganambal011-debug/linklens.git
+git clone https://github.com/saiprathap-dev/linklens.git
 cd linklens
 node tests/checker.test.js   # tests, zero dependencies
 # open index.html in a browser
@@ -79,7 +81,7 @@ checkText('URGENT verify KYC https://sbi-kyc.xyz share OTP'); // checks links + 
 
 Ideas and PRs welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 Beginner-friendly tasks are labeled
-[`good first issue`](https://github.com/ganambalganambal011-debug/linklens/labels/good%20first%20issue).
+[`good first issue`](https://github.com/saiprathap-dev/linklens/labels/good%20first%20issue).
 
 ## ❤️ Support
 
