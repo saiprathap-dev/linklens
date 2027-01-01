@@ -31,6 +31,9 @@
   var SECRET_ASK = /\b(otp|one[- ]time password|cvv|pin number|password|bank (details|account number)|share (the|your) code)\b/i;
   var REMOTE_ACCESS = /\b(anydesk|teamviewer|quicksupport|screen ?share|remote access|download (the|this|our) app|install (the|this) apk)\b|\.apk\b/i;
   var ADVANCE_FEE = /\b(registration fee|processing fee|advance (payment|fee)|refundable (deposit|fee)|pay (rs\.?|\u20b9|inr) ?\d+[^.]{0,40}\b(refund|prize|job|loan|delivery|kyc))\b/i;
+  var UPI_RECEIVE = /\bcollect request\b|upi:\/\/pay\?/i;
+  var UPI_PIN_QR = /\b(enter|type|put)\b[^.]{0,30}\b(upi )?pin\b|\b(scan|scanning)\b[^.]{0,30}\bqr\b/i;
+  var RECEIVE_MONEY = /\b(receive|refund|cashback|prize|money back|get your money)\b/i;
   var TAMIL_ASK = /(otp|password|pin).{0,20}(sollu|anuppu|share|kodunga|solunga)|(kyc|account).{0,20}(block|close|mudiyum|expire)/i;
 
   function editDistance(a, b) {
@@ -120,6 +123,9 @@
     if (REMOTE_ACCESS.test(text)) messageSignals.push({ code:'remote-access', points:30,
       en:'Asks you to install an app / share your screen (AnyDesk-type). Banks never do this — it gives them control of your phone.',
       ta:'ஆப் நிறுவ / screen share சொல்லுது (AnyDesk மாதிரி). வங்கி இதை செய்யாது — உங்க போன் அவங்க கட்டுப்பாட்டில் போகும்.' });
+    if (UPI_RECEIVE.test(text) || (UPI_PIN_QR.test(text) && RECEIVE_MONEY.test(text))) messageSignals.push({ code:'upi-receive-scam', points:35,
+      en:'UPI PIN / QR scan is only for SENDING money — never needed to receive a refund, cashback or prize. This is a collect-request scam.',
+      ta:'UPI PIN / QR scan பணம் அனுப்ப மட்டும் தான் — refund/cashback/prize வாங்க தேவையில்ல. இது collect-request ஸ்கேம்.' });
     if (ADVANCE_FEE.test(text)) messageSignals.push({ code:'advance-fee', points:25,
       en:'Asks for an advance/processing/registration fee first — classic advance-fee scam pattern.',
       ta:'முதலில் advance/processing/registration fee கேக்குது — advance-fee ஸ்கேம் முறை.' });
