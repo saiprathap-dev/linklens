@@ -39,6 +39,7 @@ Paste a link **or the whole suspicious message** (WhatsApp/SMS) and tap **Check 
 | 💬 Message pressure | urgency ("account blocked, verify now"), OTP/password requests (English + Tanglish) |
 | 📱 Remote-access / APK scams | "install AnyDesk / this APK, share your screen" |
 | 💸 Advance-fee scams | registration/processing fee first for a prize, job, loan or refund |
+| 🚨 Digital-arrest / fake courier scams | "CBI/customs seized your parcel", "pay clearance fee", TRAI SIM-block threats |
 | 📲 UPI collect-request scams | "scan QR / enter UPI PIN to receive refund" — PIN is only for sending money |
 
 You get a **risk score (0–100)**, a clear verdict, every reason in plain

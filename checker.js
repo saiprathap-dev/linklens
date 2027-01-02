@@ -34,6 +34,8 @@
   var UPI_RECEIVE = /\bcollect request\b|upi:\/\/pay\?/i;
   var UPI_PIN_QR = /\b(enter|type|put)\b[^.]{0,30}\b(upi )?pin\b|\b(scan|scanning)\b[^.]{0,30}\bqr\b/i;
   var RECEIVE_MONEY = /\b(receive|refund|cashback|prize|money back|get your money)\b/i;
+  var AUTHORITY_SCAM = /\bdigital arrest\b|\b(cbi|enforcement directorate|customs|narcotics|cyber ?cell|police)\b[^.]{0,60}\b(seized|illegal|arrest|warrant|money laundering|stay on (the )?(call|video)|do not (tell|inform) anyone)\b|\btrai\b[^.]{0,60}\bsim\b/i;
+  var COURIER_FEE = /\b(parcel|courier|package|shipment)\b[^.]{0,60}\b(held|seized|customs|clearance fee|release fee)\b|\b(customs|clearance|release) fee\b/i;
   var TAMIL_ASK = /(otp|password|pin).{0,20}(sollu|anuppu|share|kodunga|solunga)|(kyc|account).{0,20}(block|close|mudiyum|expire)/i;
 
   function editDistance(a, b) {
@@ -129,6 +131,12 @@
     if (ADVANCE_FEE.test(text)) messageSignals.push({ code:'advance-fee', points:25,
       en:'Asks for an advance/processing/registration fee first — classic advance-fee scam pattern.',
       ta:'முதலில் advance/processing/registration fee கேக்குது — advance-fee ஸ்கேம் முறை.' });
+    if (AUTHORITY_SCAM.test(text)) messageSignals.push({ code:'authority-impersonation', points:35,
+      en:'Fake police/CBI/customs/TRAI threat ("digital arrest", parcel seized, SIM block). Real officers never arrest or take money over a call — hang up and call 1930.',
+      ta:'போலி police/CBI/customs/TRAI மிரட்டல் ("digital arrest", parcel பிடிச்சாங்க, SIM block). உண்மையான அதிகாரி call-ல கைது/பணம் கேட்க மாட்டார் — cut பண்ணி 1930-க்கு call பண்ணுங்க.' });
+    if (COURIER_FEE.test(text)) messageSignals.push({ code:'courier-customs-fee', points:25,
+      en:'Parcel held / customs clearance fee demand — a common courier scam. Check only on the courier company official app/website, never pay via a link.',
+      ta:'Parcel held / customs fee கேக்குது — courier ஸ்கேம் முறை. Courier company official app/website-ல மட்டும் check பண்ணுங்க, link வழியா pay பண்ணாதீங்க.' });
     var worst = urls.reduce(function (m, u) { return Math.max(m, u.score); }, 0);
     var score = Math.min(100, worst + messageSignals.reduce(function (s, x) { return s + x.points; }, 0));
     if (!urls.length && !messageSignals.length) score = 0;
